@@ -15,7 +15,7 @@ function Hero() {
           <p className="hero__eyebrow">&gt; disponível para oportunidades </p>
           <h1 className="hero__title">Kerolayne Damiani</h1>
           <p className="hero__text">
-            Tramandaí,RS • ADS,5º semestre • Unisinos
+            Tramandaí, RS • ADS, 5º semestre • Unisinos
           </p>
           <div className="hero__actions">
             <a href="#projetos" className="button">Ver projetos</a>
