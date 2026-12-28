@@ -1,21 +1,52 @@
+import { useState } from 'react'
 import './Header.css'
 
+const links = [
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#projetos', label: 'Projetos' },
+  { href: '#experiencia', label: 'Experiência' },
+  { href: '#cursos', label: 'Cursos' },
+  { href: '#contato', label: 'Contato' },
+]
+
 function Header() {
-    return(
-        <header className='header'>
-            <div className="container header__inner">
-        <a href="#inicio" className="header__logo">~/Home</a>
-        <nav className="header__nav">
-          <a href="#sobre">Sobre</a>
-          <a href="#stack">Stack</a>
-          <a href="#projetos">Projetos</a>
-          <a href="#experiencia">Experiência</a>
-          <a href="#cursos">Cursos</a>
-          <a href="#contato">Contato</a>
+  const [open, setOpen] = useState(false)
+
+  const closeMenu = () => setOpen(false)
+
+  return (
+    <header className="header">
+      <div className="container header__inner">
+        <a href="#inicio" className="header__logo" onClick={closeMenu}>
+          ~/Home
+        </a>
+
+        <button
+          className="header__toggle"
+          aria-label="Abrir menu"
+          aria-expanded={open}
+          aria-controls="menu"
+          onClick={() => setOpen(!open)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav
+          id="menu"
+          className={`header__nav ${open ? 'header__nav--open' : ''}`}
+        >
+          {links.map((link) => (
+            <a key={link.href} href={link.href} onClick={closeMenu}>
+              {link.label}
+            </a>
+          ))}
         </nav>
       </div>
-        </header>
-    )
+    </header>
+  )
 }
 
 export default Header
