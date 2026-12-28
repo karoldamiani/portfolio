@@ -4,9 +4,13 @@
 
 .hero__grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 3rem;
   align-items: center;
+}
+
+.hero__grid > * {
+  min-width: 0;
 }
 
 .hero__eyebrow {
@@ -151,5 +155,18 @@
 
   .header__nav a {
     padding: 0.9rem clamp(1.5rem, 5vw, 4rem);
+  }
+}
+
+@media (max-width: 800px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .terminal__code {
+    font-size: 0.8rem;
+    white-space: pre-wrap;   /* quebra as linhas longas em vez de criar barra de rolagem */
+    word-break: break-word;
   }
 }
