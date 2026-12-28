@@ -135,6 +135,14 @@
     display: flex;
   }
 
+  .header__nav a[aria-current='true']::after {
+  display: none;
+}
+
+.header__nav a[aria-current='true'] {
+  color: var(--accent);
+}
+
   .header__nav {
     display: none;
     position: absolute;

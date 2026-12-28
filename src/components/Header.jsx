@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './Header.css'
 
 const links = [
@@ -12,8 +12,43 @@ const links = [
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const [ active, setActive] = useState('')
 
   const closeMenu = () => setOpen(false)
+
+  useEffect(() => {
+    const ids = ['inicio', ...links.map((link) => link.href.slice(1))]
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter(Boolean)
+
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id === 'inicio' ? '' : entry.target.id)
+          }
+        })
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    )
+
+    sections.forEach((section) => observer.observe(section))
+
+    
+    const onScroll = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.body.offsetHeight - 2
+      if (atBottom) setActive('contato')
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
 
   return (
     <header className="header">
@@ -39,7 +74,12 @@ function Header() {
           className={`header__nav ${open ? 'header__nav--open' : ''}`}
         >
           {links.map((link) => (
-            <a key={link.href} href={link.href} onClick={closeMenu}>
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={closeMenu}
+              aria-current={active === link.href.slice(1) ? 'true' : undefined}
+            >
               {link.label}
             </a>
           ))}

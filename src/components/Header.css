@@ -31,3 +31,24 @@
 .header__nav a:hover {
   color: var(--accent);
 }
+
+.header__nav a {
+  position: relative;
+  transition: color 0.2s;
+}
+
+.header__nav a[aria-current='true'] {
+  color: var(--text);
+}
+
+
+.header__nav a[aria-current='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
