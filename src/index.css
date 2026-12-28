@@ -1,10 +1,13 @@
 :root {
-  --bg: #0b0e1a;
-  --surface: #2c1b2f;
-  --border: #0b0e1a;
-  --text: #f3e9ec;
-  --muted: #b47a9a;
-  --accent: #f3e9ec;
+  --bg: #251a1a;
+  --surface: #332323;
+  --border: #543b3b;
+  --text: #f2e2dc;
+  --muted: #bfa0a0;
+  --accent: #e3a6a0;
+  --code-kw: #e3a6a0;
+  --code-key: #e8c9a0;
+  --code-str: #a9c7a0;
 
   --font-title: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
