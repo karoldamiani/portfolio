@@ -1,0 +1,53 @@
+.timeline {
+  list-style: none;
+  border-left: 1px solid var(--border);
+  margin-left: 0.5rem;
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 2.5rem 2rem;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 0.35rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timeline__period {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.timeline__role {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  margin-top: 0.25rem;
+}
+
+.timeline__company {
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.timeline__points {
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding-left: 1.1rem;
+  max-width: 700px;
+}
+
+.timeline__points li + li {
+  margin-top: 0.4rem;
+}

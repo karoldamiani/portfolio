@@ -5,6 +5,8 @@ import Section from './components/Section'
 import About from './components/About'
 import Stack from './components/Stack'
 import Projects from './components/Projects'
+import Experience from './components/Experience'
+import Education from './components/Education'
 import Contact from './components/Contact'
 
 
@@ -20,13 +22,9 @@ function App() {
 
           <Projects />
 
-          <Section id="experiencia" title="Experiencia">
-             <p className="section__text">add Experiencia.</p>            
-          </Section>
+          <Experience />
 
-          <Section id="cursos" title="Cursos">
-             <p className="section__text">add Cursos.</p>            
-          </Section>
+          <Education />
 
           <Contact />
         
